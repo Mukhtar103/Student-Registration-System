@@ -5,9 +5,7 @@ declare(strict_types=1);
 
 session_start();
 
-// ========================================
-// Database Connection Class
-// ========================================
+
 
 final class Database
 {
@@ -36,9 +34,7 @@ final class Database
     }
 }
 
-// ========================================
-// Student Repository Class
-// ========================================
+
 
 final class StudentRepository
 {
@@ -94,9 +90,7 @@ final class StudentRepository
     }
 }
 
-// ========================================
-// Helper Functions
-// ========================================
+
 
 function e(string $value): string
 {
@@ -116,9 +110,7 @@ function input(string $key): string
         : '';
 }
 
-// ========================================
-// Validation Function
-// ========================================
+
 
 function validate(array $data, array $departments): array
 {
@@ -171,9 +163,7 @@ function validate(array $data, array $departments): array
     return $errors;
 }
 
-// ========================================
-// Application Variables
-// ========================================
+
 
 $departments = [
     'Software Engineering',
@@ -207,9 +197,6 @@ $success = $_SESSION['success'] ?? null;
 
 unset($_SESSION['success']);
 
-// ========================================
-// Connect to MySQL
-// ========================================
 
 try {
 
@@ -231,9 +218,6 @@ try {
         'Database unavailable. Check MySQL and complete the README setup.';
 }
 
-// ========================================
-// Form Processing
-// ========================================
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
@@ -254,7 +238,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             'Your form session expired. Please try again.';
     }
 
-    // Check Database Connection
+
 
     if (!$repository) {
 
